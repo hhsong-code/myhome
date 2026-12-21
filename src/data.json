@@ -1,0 +1,12 @@
+{
+  "asOf": "2026-12-21",
+  "programs": [
+    { "id": "munhwanuri", "name": "문화누리카드", "status": "이용 가능", "benefit": "연 15만 원", "target": "취약계층", "period": "기간 확인 중", "source": null },
+    { "id": "worker-leave", "name": "근로자 휴가지원사업", "status": "확인 필요", "benefit": "40만 원 구조", "target": "근로자", "period": "2026년 적립분 12월 31일까지", "deadline": "2026-12-31", "source": null },
+    { "id": "half-price", "name": "반값여행 (지역사랑 휴가지원)", "status": "확인 필요", "benefit": "확인 중", "target": "신청 가능 여부 미확인", "period": "확인 중", "source": null },
+    { "id": "sale-fest-fall", "name": "숙박세일페스타 가을편", "status": "종료", "benefit": "종료된 사업", "target": "-", "period": "종료", "source": null },
+    { "id": "sale-fest-summer", "name": "숙박세일페스타 여름편", "status": "종료", "benefit": "종료된 사업", "target": "-", "period": "종료", "source": null },
+    { "id": "travel-fall", "name": "여행가는 가을", "status": "종료", "benefit": "종료된 사업", "target": "-", "period": "종료", "source": null },
+    { "id": "travel-spring", "name": "여행가는 봄", "status": "종료", "benefit": "종료된 사업", "target": "-", "period": "종료", "source": null }
+  ]
+}
