@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import data from './data.json'
+import { useEffect, useState } from 'react'
+import data from './data/programs.json'
+import { fetchTours, AREA_LABEL, TYPE_LABEL } from './lib/tour.js'
+import TourCard from './components/TourCard.jsx'
 import './index.css'
 
 const FILTERS = ['전체', '이용 가능', '확인 필요', '종료']
@@ -42,10 +44,23 @@ function Card({ p }) {
 
 export default function App() {
   const [filter, setFilter] = useState('전체')
+  const [area, setArea] = useState('')
+  const [type, setType] = useState('')
   const { programs, asOf } = data
+  const [tourState, setTourState] = useState({ status: 'loading', items: [] })
+  const [tryCount, setTryCount] = useState(0)
+  useEffect(() => {
+    let alive = true
+    fetchTours()
+      .then((items) => alive && setTourState({ status: 'ready', items }))
+      .catch(() => alive && setTourState({ status: 'error', items: [] }))
+    return () => { alive = false }
+  }, [tryCount])
+  const retryTours = () => { setTourState({ status: 'loading', items: [] }); setTryCount((n) => n + 1) }
   const count = (f) => (f === '전체' ? programs.length : programs.filter((p) => p.status === f).length)
   const shown = programs.filter((p) => filter === '전체' || p.status === filter)
   const urgent = programs.find((p) => p.deadline)
+  const shownTours = tourState.items.filter((t) => (!area || t.areaId === area) && (!type || t.typeId === type))
   const dday = urgent ? daysUntil(urgent.deadline, asOf) : null
 
   return (
@@ -96,6 +111,38 @@ export default function App() {
         <div className="grid">
           {shown.map((p) => <Card key={p.id} p={p} />)}
         </div>
+      </section>
+
+      <section id="tours" className="list">
+        <div className="list__head">
+          <h2>가볼 만한 곳</h2>
+          <div className="filters">
+            <label className="select">지역
+              <select value={area} onChange={(e) => setArea(e.target.value)}>
+                <option value="">전체</option>
+                {Object.entries(AREA_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </label>
+            <label className="select">유형
+              <select value={type} onChange={(e) => setType(e.target.value)}>
+                <option value="">전체</option>
+                {Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+        <p className="sample-note">한국관광공사 TourAPI 연동 전 가상 데이터입니다.</p>
+        {tourState.status === 'loading' && <p className="empty" role="status">장소를 불러오는 중입니다.</p>}
+        {tourState.status === 'error' && (
+          <div className="empty" role="alert">
+            장소 목록을 불러오지 못했습니다. 잠시 뒤에 다시 시도하세요.
+            <div><button type="button" className="cta" onClick={retryTours}>다시 불러오기</button></div>
+          </div>
+        )}
+        {tourState.status === 'ready' && shownTours.length === 0 && <p className="empty">조건에 맞는 장소가 없습니다. 지역이나 유형을 바꿔 보세요.</p>}
+        {tourState.status === 'ready' && shownTours.length > 0 && (
+          <div className="grid">{shownTours.map((t) => <TourCard key={t.id} t={t} />)}</div>
+        )}
       </section>
 
       <footer className="foot">
