@@ -87,5 +87,5 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 36px; 
 .tour dl { margin: 0; display: grid; grid-template-columns: 56px 1fr; gap: 6px 12px; color: #2B3B46; }
 .tour dt { font-weight: 600; }
 .tour dd { margin: 0; }
-.tour__map { font-weight: 600; }
+.tour__map { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .empty .cta { margin-top: 12px; }
