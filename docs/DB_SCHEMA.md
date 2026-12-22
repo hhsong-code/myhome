@@ -4,7 +4,7 @@
 |---|---|
 | 문서 버전 | v0.1 |
 | 작성일 | 2026-12-22 |
-| DB | SQLite (`backend/app.db`) |
+| DB | Supabase(Postgres). `DATABASE_URL`이 없으면 SQLite |
 | 기준 문서 | [BACKEND_PLAN.md](BACKEND_PLAN.md) |
 
 ## 1. 전체 구성
@@ -45,7 +45,7 @@ erDiagram
 
 | 테이블 | 용도 | 원본 |
 |---|---|---|
-| `programs` | 지원 사업 | `src/data/programs.json` |
+| `programs` | 지원 사업 | `backend/data/programs.json` |
 | `meta` | 기준일 같은 단일 값 | `programs.json`의 `asOf` |
 | `tours` | 관광지 캐시 (지워도 다시 채울 수 있음) | TourAPI |
 | `posts` | 익명 게시글 | 사용자 입력 |
@@ -123,6 +123,17 @@ erDiagram
 | `created_at` | TEXT | X | 현재 시각 | |
 
 ## 4. 생성 SQL
+
+실제 파일은 `backend/app/schema_postgres.sql`(Supabase)과 `backend/app/schema.sql`(SQLite)이며, 서버가 시작할 때 실행한다. 아래는 SQLite 기준이고 Postgres는 다음만 다르다.
+
+| 항목 | SQLite | Postgres |
+|---|---|---|
+| `posts.id` | `INTEGER ... AUTOINCREMENT` | `BIGINT GENERATED ALWAYS AS IDENTITY` |
+| 현재 시각 기본값 | `strftime(...)` | `to_char(now() AT TIME ZONE 'UTC', ...)` |
+| `lat`, `lng` | `REAL` | `DOUBLE PRECISION` |
+| 접근 제한 | 없음 (로컬 파일) | 모든 테이블에 RLS를 켜고 정책을 두지 않음 |
+
+RLS를 켜는 이유: Supabase는 `public` 테이블을 REST API로도 열기 때문에, 켜지 않으면 anon 키만으로 `password_hash`까지 읽힐 수 있다. 백엔드는 DB에 직접 접속하므로 영향을 받지 않는다.
 
 ```sql
 CREATE TABLE IF NOT EXISTS programs (

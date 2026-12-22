@@ -2,10 +2,10 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.1 |
+| 문서 버전 | v0.2 (Supabase 연결, `frontend/` 분리) |
 | 작성일 | 2026-12-22 |
-| 기준 문서 | [PRD.md](../PRD.md) v0.2 (이 기획이 "서버 없음" 전제를 바꾼다) |
-| 기술 | Python, FastAPI, SQLite |
+| 기준 문서 | [PRD.md](../.claude/PRD.md) v0.2 (이 기획이 "서버 없음" 전제를 바꾼다) |
+| 기술 | Python, FastAPI, Supabase(Postgres). 접속 주소가 없으면 SQLite |
 
 ## 1. 결정 사항
 
@@ -15,25 +15,28 @@
 | 게시판 신원 | 로그인 없음. 글마다 닉네임(선택)과 비밀번호, 비밀번호로 수정·삭제 |
 | 게시판 첫 버전 | 글 목록·상세·작성·수정·삭제, 추천 |
 | 첫 버전 제외 | 댓글, 신고, 관리자 화면, 말머리, 검색, 이미지 첨부 |
-| DB·운영 | SQLite, 로컬 개발 먼저. 배포 위치는 나중에 결정 |
+| DB·운영 | Supabase. 서버 두 개는 로컬에서 실행, 배포 위치는 나중에 결정 |
 
 ## 2. 구조
 
 ```
-React (Vite :5173) ──/api──▶ FastAPI (:8000) ──▶ SQLite (backend/app.db)
+React (Vite :5173) ──/api──▶ FastAPI (:8000) ──▶ Supabase Postgres (DATABASE_URL)
                                    └──────────▶ 한국관광공사 KorService2
 ```
 
 - 개발 중에는 Vite 프록시로 `/api`를 8000번 포트에 넘긴다. 그래서 CORS 설정이 필요 없다.
-- TourAPI 서비스키는 백엔드의 `.env`에만 둔다. 브라우저로 보내지 않는다.
+- TourAPI 서비스키와 DB 접속 주소는 백엔드의 `.env`에만 둔다. 브라우저는 Supabase에 직접 접속하지 않는다.
+- `DATABASE_URL`이 비어 있으면 `backend/app.db`(SQLite)를 쓴다. 테스트는 항상 SQLite다.
 
 ```
+frontend/              React + Vite
 backend/
+  data/                programs.json, mockTours.json
   app/
     main.py            앱 생성, 라우터 등록
     config.py          환경 변수
     db.py              SQLite 연결, 세션
-    models.py          테이블
+    schema*.sql        테이블 (SQLite, Postgres)
     schemas.py         요청·응답 모양
     routers/           programs.py, tours.py, posts.py
     services/          tourapi.py(호출·변환·캐시), security.py(해시·속도 제한)
@@ -43,7 +46,7 @@ backend/
   .env.example
 ```
 
-패키지: `fastapi`, `uvicorn`, `sqlmodel`, `httpx`, `pydantic-settings`, `argon2-cffi`, `pytest`.
+패키지: `fastapi`, `uvicorn`, `psycopg`, `httpx`, `pydantic-settings`, `argon2-cffi`, `pytest`.
 이 PC에는 Python 3.15.3이 있다. 가상환경을 만든 뒤 위 패키지가 모두 설치되는지 먼저 확인한다.
 
 ## 3. 프론트에 맞춘 데이터
@@ -52,7 +55,7 @@ backend/
 
 ### 3.1 지원 사업 (`programs`)
 
-현재 원본은 `src/data/programs.json`(7건)이다.
+현재 원본은 `backend/data/programs.json`(7건)이다.
 
 | 필드 | 타입 | 필수 | 설명 |
 |---|---|---|---|

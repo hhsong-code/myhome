@@ -1,5 +1,10 @@
 import spec from '../data/apiSpec.json'
-import mock from '../data/mockTours.json'
+
+// 키가 없을 때 쓰는 가상 항목
+const SAMPLES = [
+  { contentid: '126508', contenttypeid: '12', title: '경복궁', addr1: '서울특별시 종로구 사직로 161', tel: '02-3700-3900', mapx: '126.9769930', mapy: '37.5788410' },
+  { contentid: '126535', contenttypeid: '14', title: '국립중앙박물관', addr1: '서울특별시 용산구 서빙고로 137', tel: '02-2077-9000', mapx: '126.9803830', mapy: '37.5240570' },
+]
 
 export { spec }
 
@@ -70,7 +75,7 @@ export const toItems = (data) => {
 
 // 키가 없을 때 보여 주는 가상 응답. 응답 필드 이름은 명세를 따른다.
 export function sampleResponse(op) {
-  const rows = op.id.endsWith('List2') || op.id.startsWith('search') ? mock.items.slice(0, 2) : [mock.items[0]]
+  const rows = op.id.endsWith('List2') || op.id.startsWith('search') ? SAMPLES : [SAMPLES[0]]
   const item = rows.map((row) => Object.fromEntries(op.fields.filter((f) => !f.desc.includes('미사용항목')).map((f) => [f.name, row[f.name] ?? `(${f.desc})`])))
   return {
     response: {
