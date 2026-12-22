@@ -1,0 +1,3178 @@
+{
+ "source": "https://www.data.go.kr/data/15101578/openapi.do",
+ "baseUrl": "https://apis.data.go.kr/B551011/KorService2",
+ "operations": [
+  {
+   "id": "locationBasedList2",
+   "name": "위치기반 관광정보조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "(A=제목순,C=수정일순, D=생성일순, E=거리순) 대표이미지가 반드시 있는 정렬 (O=제목순, Q=수정일순, R=생성일순,S=거리순)"
+    },
+    {
+     "name": "mapX",
+     "required": true,
+     "desc": "GPS X좌표(WGS84 경도좌표)"
+    },
+    {
+     "name": "mapY",
+     "required": true,
+     "desc": "GPS Y좌표(WGS84 위도좌표)"
+    },
+    {
+     "name": "radius",
+     "required": true,
+     "desc": "거리반경(단위:m) , Max값 20000m=20Km"
+    },
+    {
+     "name": "contentTypeId",
+     "required": false,
+     "desc": "관광타입(12:관광지, 14:문화시설, 15:축제공연행사, 25:여행코스, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점) ID"
+    },
+    {
+     "name": "modifiedtime",
+     "required": false,
+     "desc": "수정일(형식 :YYYYMMDD)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도 코드(법정동코드조회 참고)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구 코드(법정동코드조회 참고, lDongRegnCd 필수입력)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Deth(분류체계코드조회 참고)"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Deth(분류체계코드조회 참고, lclsSystm1 필수입력)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Deth(분류체계코드조회 참고, lclsSystm1/lclsSystm2 필수입력)"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시도 코드로 대체)"
+    },
+    {
+     "name": "sigunguCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 1Deth대체)"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 2Deth대체)"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 3Deth대체)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    },
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "콘텐츠타입ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "등록일"
+    },
+    {
+     "name": "dist",
+     "desc": "거리"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도 코드로 대체)"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "수정일"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "title",
+     "desc": "제목"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth대체)"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth대체)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도 코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구 코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    }
+   ]
+  },
+  {
+   "id": "searchKeyword2",
+   "name": "키워드 검색 조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "정렬구분 (A=제목순, C=수정일순, D=생성일순) 대표이미지가반드시있는정렬(O=제목순, Q=수정일순, R=생성일순)"
+    },
+    {
+     "name": "keyword",
+     "required": true,
+     "desc": "검색요청할키워드 : (국문=인코딩필요)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "sigunguCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도코드(법정동코드조회 참고)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구코드(법정동코드조회 참고, lDongRegnCd 필수입력)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Deth(분류체계코드조회 참고)"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Deth(분류체계코드조회 참고, lclsSystm1 필수입력)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Deth(분류체계코드조회 참고, lclsSystm1/lclsSystm2 필수입력)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    },
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "title",
+     "desc": "제목"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "수정일"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "콘텐츠타입ID"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "createdtime",
+     "desc": "등록일"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    }
+   ]
+  },
+  {
+   "id": "searchFestival2",
+   "name": "행사정보조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "정렬구분 (A=제목순, C=수정일순, D=생성일순) 대표이미지가반드시있는정렬(O=제목순, Q=수정일순, R=생성일순)"
+    },
+    {
+     "name": "eventStartDate",
+     "required": true,
+     "desc": "행사시작일(형식 :YYYYMMDD)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    },
+    {
+     "name": "eventEndDate",
+     "required": false,
+     "desc": "행사종료일(형식 :YYYYMMDD)"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "sigunguCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도코드(법정동코드조회 참고)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구코드(법정동코드조회 참고, lDongRegnCd 필수입력)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Deth(분류체계코드조회 참고)"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Deth(분류체계코드조회 참고, lclsSystm1 필수입력)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Deth(분류체계코드조회 참고, lclsSystm1/lclsSystm2 필수입력)"
+    },
+    {
+     "name": "modifiedtime",
+     "required": false,
+     "desc": "수정일(형식 :YYYYMMDD)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "festivaltype",
+     "desc": "진행형태(상시,온라인,격년제)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "progresstype",
+     "desc": "축제형태(취소,행사연기)"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    },
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "title",
+     "desc": "제목"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "콘텐츠타입ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "등록일"
+    },
+    {
+     "name": "eventstartdate",
+     "desc": "행사시작일(형식 : YYYYMMDD)"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "eventenddate",
+     "desc": "행사종료일(형식 : YYYYMMDD)"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "수정일"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    }
+   ]
+  },
+  {
+   "id": "searchStay2",
+   "name": "숙박정보조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "정렬구분 (A=제목순, C=수정일순, D=생성일순) 대표이미지가반드시있는정렬(O=제목순, Q=수정일순, R=생성일순)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "sigunguCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": true,
+     "desc": "법정동 시도코드(법정동코드조회 참고)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구코드(법정동코드조회 참고, lDongRegnCd 필수입력)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Deth(분류체계코드조회 참고)"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Deth(분류체계코드조회 참고, lclsSystm1 필수입력)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Deth(분류체계코드조회 참고, lclsSystm1/lclsSystm2 필수입력)"
+    },
+    {
+     "name": "modifiedtime",
+     "required": false,
+     "desc": "수정일(형식 :YYYYMMDD)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "수정일"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "title",
+     "desc": "제목"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "콘텐츠타입ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "등록일"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    }
+   ]
+  },
+  {
+   "id": "detailCommon2",
+   "name": "공통정보조회",
+   "params": [
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "contentId",
+     "required": true,
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "overview",
+     "desc": "개요"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "콘텐츠타입ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "등록일"
+    },
+    {
+     "name": "homepage",
+     "desc": "홈페이지주소"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "수정일"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "telname",
+     "desc": "전화번호명"
+    },
+    {
+     "name": "title",
+     "desc": "콘텐츠명(제목)"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    }
+   ]
+  },
+  {
+   "id": "detailIntro2",
+   "name": "소개정보조회",
+   "params": [
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "contentId",
+     "required": true,
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contentTypeId",
+     "required": true,
+     "desc": "관광타입(12:관광지, 14:문화시설, 15:축제공연행사, 25:여행코스, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점) ID"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "chkpetculture",
+     "desc": "문화시설(14) : 애완동물동반가능정보"
+    },
+    {
+     "name": "eventhomepage",
+     "desc": "행사공연축제(15) : 행사홈페이지"
+    },
+    {
+     "name": "eventplace",
+     "desc": "행사공연축제(15) : 행사장소"
+    },
+    {
+     "name": "parkingleports",
+     "desc": "레포츠(28) : 주차시설"
+    },
+    {
+     "name": "reservation",
+     "desc": "레포츠(28) : 예약안내"
+    },
+    {
+     "name": "restdateleports",
+     "desc": "레포츠(28) : 쉬는날"
+    },
+    {
+     "name": "eventstartdate",
+     "desc": "행사공연축제(15) : 행사시작일"
+    },
+    {
+     "name": "festivalgrade",
+     "desc": "행사공연축제(15) : 축제등급"
+    },
+    {
+     "name": "karaoke",
+     "desc": "숙박(32) : 노래방여부"
+    },
+    {
+     "name": "discountinfofood",
+     "desc": "음식점(39) : 할인정보"
+    },
+    {
+     "name": "firstmenu",
+     "desc": "음식점(39) : 대표메뉴"
+    },
+    {
+     "name": "infocenterfood",
+     "desc": "음식점(39) : 문의및안내"
+    },
+    {
+     "name": "kidsfacility",
+     "desc": "음식점(39) : 어린이놀이방여부"
+    },
+    {
+     "name": "opendatefood",
+     "desc": "음식점(39) : 개업일"
+    },
+    {
+     "name": "opentimefood",
+     "desc": "음식점(39) : 영업시간"
+    },
+    {
+     "name": "packing",
+     "desc": "음식점(39) : 포장가능"
+    },
+    {
+     "name": "parkingfood",
+     "desc": "음식점(39) : 주차시설"
+    },
+    {
+     "name": "reservationfood",
+     "desc": "음식점(39) : 예약안내"
+    },
+    {
+     "name": "chkcreditcardculture",
+     "desc": "문화시설(14) : 신용카드가능정보"
+    },
+    {
+     "name": "scaleleports",
+     "desc": "레포츠(28) : 규모"
+    },
+    {
+     "name": "usefeeleports",
+     "desc": "레포츠(28) : 입장료"
+    },
+    {
+     "name": "discountinfofestival",
+     "desc": "행사공연축제(15) : 할인정보"
+    },
+    {
+     "name": "chkcreditcardfood",
+     "desc": "음식점(39) : 신용카드가능정보"
+    },
+    {
+     "name": "eventenddate",
+     "desc": "행사공연축제(15) : 행사종료일"
+    },
+    {
+     "name": "playtime",
+     "desc": "행사공연축제(15) : 공연시간"
+    },
+    {
+     "name": "chkbabycarriageculture",
+     "desc": "문화시설(14) : 유모차대여정보"
+    },
+    {
+     "name": "roomcount",
+     "desc": "숙박(32) : 객실수"
+    },
+    {
+     "name": "reservationlodging",
+     "desc": "숙박(32) : 예약안내"
+    },
+    {
+     "name": "reservationurl",
+     "desc": "숙박(32) : 예약안내홈페이지"
+    },
+    {
+     "name": "roomtype",
+     "desc": "숙박(32) : 객실유형"
+    },
+    {
+     "name": "scalelodging",
+     "desc": "숙박(32) : 규모"
+    },
+    {
+     "name": "subfacility",
+     "desc": "숙박(32) : 부대시설 (기타)"
+    },
+    {
+     "name": "barbecue",
+     "desc": "숙박(32) : 바비큐장여부"
+    },
+    {
+     "name": "beauty",
+     "desc": "숙박(32) : 뷰티시설정보"
+    },
+    {
+     "name": "beverage",
+     "desc": "숙박(32) : 식음료장여부"
+    },
+    {
+     "name": "bicycle",
+     "desc": "숙박(32) : 자전거대여여부"
+    },
+    {
+     "name": "campfire",
+     "desc": "숙박(32) : 캠프파이어여부"
+    },
+    {
+     "name": "fitness",
+     "desc": "숙박(32) : 휘트니스센터여부"
+    },
+    {
+     "name": "placeinfo",
+     "desc": "행사공연축제(15) : 행사장위치안내"
+    },
+    {
+     "name": "parkinglodging",
+     "desc": "숙박(32) : 주차시설"
+    },
+    {
+     "name": "pickup",
+     "desc": "숙박(32) : 픽업서비스"
+    },
+    {
+     "name": "publicbath",
+     "desc": "숙박(32) : 공용샤워실여부"
+    },
+    {
+     "name": "opendate",
+     "desc": "관광지(12) : 개장일"
+    },
+    {
+     "name": "parking",
+     "desc": "관광지(12) : 주차시설"
+    },
+    {
+     "name": "restdate",
+     "desc": "관광지(12) : 쉬는날"
+    },
+    {
+     "name": "usetimeleports",
+     "desc": "레포츠(28) : 이용시간"
+    },
+    {
+     "name": "foodplace",
+     "desc": "숙박(32) : 식음료장"
+    },
+    {
+     "name": "infocenterlodging",
+     "desc": "숙박(32) : 문의및안내"
+    },
+    {
+     "name": "restdatefood",
+     "desc": "음식점(39) : 쉬는날"
+    },
+    {
+     "name": "scalefood",
+     "desc": "음식점(39) : 규모"
+    },
+    {
+     "name": "seat",
+     "desc": "음식점(39) : 좌석수"
+    },
+    {
+     "name": "smoking",
+     "desc": "음식점(39) : 금연/흡연여부"
+    },
+    {
+     "name": "treatmenu",
+     "desc": "음식점(39) : 취급메뉴"
+    },
+    {
+     "name": "lcnsno",
+     "desc": "음식점(39) : 인허가번호"
+    },
+    {
+     "name": "contentid",
+     "desc": "기본정보 : 콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "기본정보 : 콘텐츠타입ID"
+    },
+    {
+     "name": "accomcount",
+     "desc": "관광지(12) : 수용인원"
+    },
+    {
+     "name": "chkbabycarriage",
+     "desc": "관광지(12) : 유모차대여정보"
+    },
+    {
+     "name": "chkcreditcard",
+     "desc": "관광지(12) : 신용카드가능정보"
+    },
+    {
+     "name": "chkpet",
+     "desc": "관광지(12) : 애완동물동반가능정보"
+    },
+    {
+     "name": "expagerange",
+     "desc": "관광지(12) : 체험가능연령"
+    },
+    {
+     "name": "expguide",
+     "desc": "관광지(12) : 체험안내"
+    },
+    {
+     "name": "heritage1",
+     "desc": "관광지(12) : 세계문화유산유무"
+    },
+    {
+     "name": "heritage2",
+     "desc": "관광지(12) : 세계자연유산유무"
+    },
+    {
+     "name": "heritage3",
+     "desc": "관광지(12) : 세계기록유산유무"
+    },
+    {
+     "name": "infocenter",
+     "desc": "관광지(12) : 문의및안내"
+    },
+    {
+     "name": "taketime",
+     "desc": "여행코스(25) : 코스총소요시간"
+    },
+    {
+     "name": "theme",
+     "desc": "여행코스(25) : 코스테마"
+    },
+    {
+     "name": "accomcountleports",
+     "desc": "레포츠(28) : 수용인원"
+    },
+    {
+     "name": "chkbabycarriageleports",
+     "desc": "레포츠(28) : 유모차대여정보"
+    },
+    {
+     "name": "chkcreditcardleports",
+     "desc": "레포츠(28) : 신용카드가능정보"
+    },
+    {
+     "name": "chkpetleports",
+     "desc": "레포츠(28) : 애완동물동반가능정보"
+    },
+    {
+     "name": "expagerangeleports",
+     "desc": "레포츠(28) : 체험가능연령"
+    },
+    {
+     "name": "infocenterleports",
+     "desc": "레포츠(28) : 문의및안내"
+    },
+    {
+     "name": "openperiod",
+     "desc": "레포츠(28) : 개장기간"
+    },
+    {
+     "name": "parkingfeeleports",
+     "desc": "레포츠(28) : 주차요금"
+    },
+    {
+     "name": "program",
+     "desc": "행사공연축제(15) : 행사프로그램"
+    },
+    {
+     "name": "spendtimefestival",
+     "desc": "행사공연축제(15) : 관람소요시간"
+    },
+    {
+     "name": "sponsor1",
+     "desc": "행사공연축제(15) : 주최자정보"
+    },
+    {
+     "name": "sponsor1tel",
+     "desc": "행사공연축제(15) : 주최자연락처"
+    },
+    {
+     "name": "discountinfo",
+     "desc": "문화시설(14) : 할인정보"
+    },
+    {
+     "name": "infocenterculture",
+     "desc": "문화시설(14) : 문의및안내"
+    },
+    {
+     "name": "parkingculture",
+     "desc": "문화시설(14) : 주차시설"
+    },
+    {
+     "name": "parkingfee",
+     "desc": "문화시설(14) : 주차요금"
+    },
+    {
+     "name": "restdateculture",
+     "desc": "문화시설(14) : 쉬는날"
+    },
+    {
+     "name": "usefee",
+     "desc": "문화시설(14) : 이용요금"
+    },
+    {
+     "name": "usetimeculture",
+     "desc": "문화시설(14) : 이용시간"
+    },
+    {
+     "name": "scale",
+     "desc": "문화시설(14) : 규모"
+    },
+    {
+     "name": "spendtime",
+     "desc": "문화시설(14) : 관람소요시간"
+    },
+    {
+     "name": "agelimit",
+     "desc": "행사공연축제(15) : 관람가능연령"
+    },
+    {
+     "name": "bookingplace",
+     "desc": "행사공연축제(15) : 예매처"
+    },
+    {
+     "name": "useseason",
+     "desc": "관광지(12) : 이용시기"
+    },
+    {
+     "name": "usetime",
+     "desc": "관광지(12) : 이용시간"
+    },
+    {
+     "name": "accomcountculture",
+     "desc": "문화시설(14) : 수용인원"
+    },
+    {
+     "name": "sponsor2",
+     "desc": "행사공연축제(15) : 주관사정보"
+    },
+    {
+     "name": "sponsor2tel",
+     "desc": "행사공연축제(15) : 주관사연락처"
+    },
+    {
+     "name": "subevent",
+     "desc": "행사공연축제(15) : 부대행사"
+    },
+    {
+     "name": "usetimefestival",
+     "desc": "행사공연축제(15) : 이용요금"
+    },
+    {
+     "name": "distance",
+     "desc": "여행코스(25) : 코스총거리"
+    },
+    {
+     "name": "infocentertourcourse",
+     "desc": "여행코스(25) : 문의및안내"
+    },
+    {
+     "name": "schedule",
+     "desc": "여행코스(25) : 코스일정"
+    },
+    {
+     "name": "publicpc",
+     "desc": "숙박(32) : 공용 PC실여부"
+    },
+    {
+     "name": "sauna",
+     "desc": "숙박(32) : 사우나실여부"
+    },
+    {
+     "name": "seminar",
+     "desc": "숙박(32) : 세미나실여부"
+    },
+    {
+     "name": "sports",
+     "desc": "숙박(32) : 스포츠시설여부"
+    },
+    {
+     "name": "refundregulation",
+     "desc": "숙박(32) : 환불규정"
+    },
+    {
+     "name": "chkbabycarriageshopping",
+     "desc": "쇼핑(38) : 유모차대여정보"
+    },
+    {
+     "name": "chkcreditcardshopping",
+     "desc": "쇼핑(38) : 신용카드가능정보"
+    },
+    {
+     "name": "chkpetshopping",
+     "desc": "쇼핑(38) : 애완동물동반가능정보"
+    },
+    {
+     "name": "culturecenter",
+     "desc": "쇼핑(38) : 문화센터바로가기"
+    },
+    {
+     "name": "fairday",
+     "desc": "쇼핑(38) : 장서는날"
+    },
+    {
+     "name": "infocentershopping",
+     "desc": "쇼핑(38) : 문의및안내"
+    },
+    {
+     "name": "opendateshopping",
+     "desc": "쇼핑(38) : 개장일"
+    },
+    {
+     "name": "opentime",
+     "desc": "쇼핑(38) : 영업시간"
+    },
+    {
+     "name": "parkingshopping",
+     "desc": "쇼핑(38) : 주차시설"
+    },
+    {
+     "name": "restdateshopping",
+     "desc": "쇼핑(38) : 쉬는날"
+    },
+    {
+     "name": "restroom",
+     "desc": "쇼핑(38) : 화장실설명"
+    },
+    {
+     "name": "saleitem",
+     "desc": "쇼핑(38) : 판매품목"
+    },
+    {
+     "name": "saleitemcost",
+     "desc": "쇼핑(38) : 판매품목별가격"
+    },
+    {
+     "name": "scaleshopping",
+     "desc": "쇼핑(38) : 규모"
+    },
+    {
+     "name": "shopguide",
+     "desc": "쇼핑(38) : 매장안내"
+    },
+    {
+     "name": "checkintime",
+     "desc": "숙박(32) : 입실시간"
+    },
+    {
+     "name": "checkouttime",
+     "desc": "숙박(32) : 퇴실시간"
+    },
+    {
+     "name": "chkcooking",
+     "desc": "숙박(32) : 객실내취사여부"
+    },
+    {
+     "name": "accomcountlodging",
+     "desc": "숙박(32) : 수용가능인원"
+    }
+   ]
+  },
+  {
+   "id": "detailInfo2",
+   "name": "반복정보조회",
+   "params": [
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "contentId",
+     "required": true,
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contentTypeId",
+     "required": true,
+     "desc": "관광타입(12:관광지, 14:문화시설, 15:축제공연행사, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점) ID"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "roomoffseasonminfee1",
+     "desc": "숙박(32) : 비수기주중최소"
+    },
+    {
+     "name": "roomimg4",
+     "desc": "숙박(32) : 객실사진4"
+    },
+    {
+     "name": "roomtoiletries",
+     "desc": "숙박(32) : 세면도구여부"
+    },
+    {
+     "name": "roomsofa",
+     "desc": "숙박(32) : 소파여부"
+    },
+    {
+     "name": "roomcook",
+     "desc": "숙박(32) : 취사용품여부"
+    },
+    {
+     "name": "roomtable",
+     "desc": "숙박(32) : 테이블여부"
+    },
+    {
+     "name": "roomimg5alt",
+     "desc": "숙박(32) : 객실사진5 설명"
+    },
+    {
+     "name": "contentid",
+     "desc": "기본정보 : 콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "기본정보 : 콘텐츠타입ID"
+    },
+    {
+     "name": "fldgubun",
+     "desc": "숙박/여행코스제외타입 : 일련번호"
+    },
+    {
+     "name": "infoname",
+     "desc": "숙박/여행코스제외타입 : 제목"
+    },
+    {
+     "name": "infotext",
+     "desc": "숙박/여행코스제외타입 : 내용"
+    },
+    {
+     "name": "serialnum",
+     "desc": "숙박/여행코스제외타입 : 반복일련번호"
+    },
+    {
+     "name": "subcontentid",
+     "desc": "여행코스(25) : 하위콘텐츠ID"
+    },
+    {
+     "name": "subdetailalt",
+     "desc": "여행코스(25) : 코스이미지설명"
+    },
+    {
+     "name": "subdetailimg",
+     "desc": "여행코스(25) : 코스이미지"
+    },
+    {
+     "name": "subdetailoverview",
+     "desc": "여행코스(25) : 코스개요"
+    },
+    {
+     "name": "subname",
+     "desc": "여행코스(25) : 코스명"
+    },
+    {
+     "name": "subnum",
+     "desc": "여행코스(25) : 반복일련번호"
+    },
+    {
+     "name": "roomcode",
+     "desc": "숙박(32) : 객실코드"
+    },
+    {
+     "name": "roomtitle",
+     "desc": "숙박(32) : 객실명칭"
+    },
+    {
+     "name": "roomsize1",
+     "desc": "숙박(32) : 객실크기(평)"
+    },
+    {
+     "name": "roomcount",
+     "desc": "숙박(32) : 객실수"
+    },
+    {
+     "name": "roombasecount",
+     "desc": "숙박(32) : 기준인원"
+    },
+    {
+     "name": "roommaxcount",
+     "desc": "숙박(32) : 최대인원"
+    },
+    {
+     "name": "roomoffseasonminfee2",
+     "desc": "숙박(32) : 비수기주말최소"
+    },
+    {
+     "name": "roompeakseasonminfee1",
+     "desc": "숙박(32) : 성수기주중최소"
+    },
+    {
+     "name": "roompeakseasonminfee2",
+     "desc": "숙박(32) : 성수기주말최소"
+    },
+    {
+     "name": "roomintro",
+     "desc": "숙박(32) : 객실소개"
+    },
+    {
+     "name": "roombathfacility",
+     "desc": "숙박(32) : 목욕시설여부"
+    },
+    {
+     "name": "roombath",
+     "desc": "숙박(32) : 욕조여부"
+    },
+    {
+     "name": "roomhometheater",
+     "desc": "숙박(32) : 홈시어터여부"
+    },
+    {
+     "name": "roomaircondition",
+     "desc": "숙박(32) : 에어컨여부"
+    },
+    {
+     "name": "roomtv",
+     "desc": "숙박(32) : TV 여부"
+    },
+    {
+     "name": "roompc",
+     "desc": "숙박(32) : PC 여부"
+    },
+    {
+     "name": "roomcable",
+     "desc": "숙박(32) : 케이블설치여부"
+    },
+    {
+     "name": "roominternet",
+     "desc": "숙박(32) : 인터넷여부"
+    },
+    {
+     "name": "roomrefrigerator",
+     "desc": "숙박(32) : 냉장고여부"
+    },
+    {
+     "name": "roomimg5",
+     "desc": "숙박(32) : 객실사진5"
+    },
+    {
+     "name": "roomimg3",
+     "desc": "숙박(32) : 객실사진3"
+    },
+    {
+     "name": "roomimg4alt",
+     "desc": "숙박(32) : 객실사진4 설명"
+    },
+    {
+     "name": "roomimg3alt",
+     "desc": "숙박(32) : 객실사진3 설명"
+    },
+    {
+     "name": "roomhairdryer",
+     "desc": "숙박(32) : 드라이기여부"
+    },
+    {
+     "name": "roomsize2",
+     "desc": "숙박(32) : 객실크기(평방미터)"
+    },
+    {
+     "name": "roomimg2alt",
+     "desc": "숙박(32) : 객실사진2 설명"
+    },
+    {
+     "name": "roomimg1",
+     "desc": "숙박(32) : 객실사진1"
+    },
+    {
+     "name": "roomimg1alt",
+     "desc": "숙박(32) : 객실사진1 설명"
+    },
+    {
+     "name": "roomimg2",
+     "desc": "숙박(32) : 객실사진2"
+    },
+    {
+     "name": "cpyrhtDivCd1",
+     "desc": "숙박(32) : 객실사진 1 저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "cpyrhtDivCd2",
+     "desc": "숙박(32) : 객실사진 2 저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "cpyrhtDivCd3",
+     "desc": "숙박(32) : 객실사진 3 저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "cpyrhtDivCd4",
+     "desc": "숙박(32) : 객실사진 4 저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "cpyrhtDivCd5",
+     "desc": "숙박(32) : 객실사진 5 저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    }
+   ]
+  },
+  {
+   "id": "detailImage2",
+   "name": "이미지정보조회",
+   "params": [
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "contentId",
+     "required": true,
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "imageYN",
+     "required": false,
+     "desc": "이미지조회1 : Y=콘텐츠이미지조회 N=”음식점”타입의음식메뉴이미지"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "smallimageurl",
+     "desc": "썸네일이미지"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "contentid",
+     "desc": "기본정보 : 콘텐츠ID"
+    },
+    {
+     "name": "imgname",
+     "desc": "이미지명"
+    },
+    {
+     "name": "originimgurl",
+     "desc": "원본이미지"
+    },
+    {
+     "name": "serialnum",
+     "desc": "이미지일련번호"
+    }
+   ]
+  },
+  {
+   "id": "areaBasedSyncList2",
+   "name": "관광정보 동기화 목록 조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "showflag",
+     "required": false,
+     "desc": "컨텐츠표출여부(1=표출, 0=비표출)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "정렬 구분 (A=제목순, C=수정일순, D=생성일순) 대표이미지가 반드시 있는 정렬 (O=제목순, Q=수정일순, R=생성일순)"
+    },
+    {
+     "name": "contentTypeId",
+     "required": false,
+     "desc": "관광타입(12:관광지, 14:문화시설, 15:축제공연행사, 25:여행코스, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점) ID"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "sigunguCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도코드(법정동코드조회 참고)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구코드(법정동코드조회 참고, lDongRegnCd 필수입력)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Deth(분류체계코드조회 참고)"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Deth(분류체계코드조회 참고, lclsSystm1 필수입력)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Deth(분류체계코드조회 참고, lclsSystm1/lclsSystm2 필수입력)"
+    },
+    {
+     "name": "modifiedtime",
+     "required": false,
+     "desc": "수정일(형식 :YYYYMMDD)"
+    },
+    {
+     "name": "oldContentid",
+     "required": false,
+     "desc": "이전 컨텐츠 ID ( DB 저장 동기화시 이전 KEY 값으로 조회 용도  )"
+    }
+   ],
+   "fields": [
+    {
+     "name": "oldContentid",
+     "desc": "이전 컨텐츠 ID ( DB 저장 동기화시 이전 KEY 값으로 조회 용도  )"
+    },
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표(WGS84 경도좌표) 응답"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표(WGS84 위도좌표) 응답"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level 응답"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "콘텐츠수정일"
+    },
+    {
+     "name": "showflag",
+     "desc": "표출여부(0:비표출,1:표출)"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "title",
+     "desc": "콘텐츠제목"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소(예, 서울중구다동)를응답"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "관광타입(관광지, 숙박등) ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "콘텐츠최초등록일"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "필수요청파라메터가없음(NO_MANDATORY_REQUEST_PARAMETERS_ERROR)"
+    },
+    {
+     "name": "firstimage",
+     "desc": "원본대표이미지 (약 500*333 size) URL 응답"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "썸네일대표이미지 (약 150*100 size) URL 응답"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    }
+   ]
+  },
+  {
+   "id": "areaCode2",
+   "name": "지역코드조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "지역코드"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "code",
+     "desc": "코드 : 지역코드또는시군구코드"
+    },
+    {
+     "name": "name",
+     "desc": "코드명 : 지역명또는시군구명"
+    },
+    {
+     "name": "rnum",
+     "desc": "일련번호"
+    }
+   ]
+  },
+  {
+   "id": "detailPetTour2",
+   "name": "반려동물 동반 여행 정보",
+   "params": [
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한 페이지 결과 수"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명"
+    },
+    {
+     "name": "contentId",
+     "required": false,
+     "desc": "콘텐츠ID(옵션,미기입시 전체목록조회)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "acmpyPsblCpam",
+     "desc": "동반가능동물"
+    },
+    {
+     "name": "relaRntlPrdlst",
+     "desc": "관련 렌탈 품목"
+    },
+    {
+     "name": "acmpyNeedMtr",
+     "desc": "동반시 필요사항"
+    },
+    {
+     "name": "relaFrnshPrdlst",
+     "desc": "관련 비치 품목"
+    },
+    {
+     "name": "etcAcmpyInfo",
+     "desc": "기타 동반정보"
+    },
+    {
+     "name": "relaPurcPrdlst",
+     "desc": "관련 구매 품목"
+    },
+    {
+     "name": "relaAcdntRiskMtr",
+     "desc": "관련 사고 대비사항"
+    },
+    {
+     "name": "acmpyTypeCd",
+     "desc": "동반유형코드(동반구분)"
+    },
+    {
+     "name": "relaPosesFclty",
+     "desc": "관련 구비 시설"
+    }
+   ]
+  },
+  {
+   "id": "categoryCode2",
+   "name": "서비스분류코드조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "contentTypeId",
+     "required": false,
+     "desc": "관광타입(12:관광지, 14:문화시설, 15:축제공연행사, 25:여행코스, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점) ID"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "대분류코드"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "중분류코드"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "소분류코드"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "desc": "코드명 : 대,중,소분류코드명"
+    },
+    {
+     "name": "rnum",
+     "desc": "일련번호"
+    },
+    {
+     "name": "code",
+     "desc": "코드 : 대,중,소분류코드"
+    }
+   ]
+  },
+  {
+   "id": "areaBasedList2",
+   "name": "지역기반 관광정보조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한페이지결과수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은XML)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "정렬구분 (A=제목순, C=수정일순, D=생성일순) 대표이미지가반드시있는정렬(O=제목순, Q=수정일순, R=생성일순)"
+    },
+    {
+     "name": "contentTypeId",
+     "required": false,
+     "desc": "관광타입(12:관광지, 14:문화시설, 15:축제공연행사, 25:여행코스, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점) ID"
+    },
+    {
+     "name": "areaCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "sigunguCode",
+     "required": false,
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "cat1",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "cat2",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "required": false,
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "modifiedtime",
+     "required": false,
+     "desc": "수정일(형식 :YYYYMMDD)"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "인증키(서비스키)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도 코드(법정동코드조회 참고)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구 코드(법정동코드조회 참고, lDongRegnCd 필수입력)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Deth(분류체계코드조회 참고)"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Deth(분류체계코드조회 참고, lclsSystm1 필수입력)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Deth(분류체계코드조회 참고, lclsSystm1/lclsSystm2 필수입력)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Deth"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "areacode",
+     "desc": "미사용항목(삭제예정-법정동 시도코드 대체)"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "수정일"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지)"
+    },
+    {
+     "name": "cat1",
+     "desc": "미사용항목(삭제예정-분류체계 1Deth 코드로 대체)"
+    },
+    {
+     "name": "sigungucode",
+     "desc": "미사용항목(삭제예정-법정동 시군구 코드 대체)"
+    },
+    {
+     "name": "tel",
+     "desc": "전화번호"
+    },
+    {
+     "name": "title",
+     "desc": "제목"
+    },
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "cat2",
+     "desc": "미사용항목(삭제예정-분류체계 2Deth 코드로 대체)"
+    },
+    {
+     "name": "cat3",
+     "desc": "미사용항목(삭제예정-분류체계 3Deth 코드로 대체)"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "콘텐츠타입ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "등록일"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도 코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구 코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Deth"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Deth"
+    }
+   ]
+  },
+  {
+   "id": "ldongCode2",
+   "name": "법정동코드조회",
+   "params": [
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지 번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은 XML)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도코드 ( lDongRegnCd 해당되는 법정동 시군구코드 조회 , 입력이 없을시 전체 시도목록 호출  )"
+    },
+    {
+     "name": "lDongListYn",
+     "required": false,
+     "desc": "법정동 목록조회 여부(N:코드조회 , Y:전체목록조회)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "lDongSignguNm",
+     "desc": "법정동 시군구명 (lDongListYn : Y일때 표출)"
+    },
+    {
+     "name": "name",
+     "desc": "법정동 : 시도명, 시군구명 (lDongListYn : N일때 표출)"
+    },
+    {
+     "name": "rnum",
+     "desc": "일련번호"
+    },
+    {
+     "name": "code",
+     "desc": "법정동 : 시도코드, 시군구코드 (lDongListYn : N일때 표출)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드 (lDongListYn : Y일때 표출)"
+    },
+    {
+     "name": "lDongRegnNm",
+     "desc": "법정동 시도명 (lDongListYn : Y일때 표출)"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드 (lDongListYn : Y일때 표출)"
+    }
+   ]
+  },
+  {
+   "id": "lclsSystmCode2",
+   "name": "분류체계 코드조회",
+   "params": [
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "페이지 번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명(어플명)"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은 XML)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Depth 코드"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Depth 코드(lclsSystm1 필수)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Depth 코드(lclsSystm1,lclsSystm2 필수)"
+    },
+    {
+     "name": "lclsSystmListYn",
+     "required": false,
+     "desc": "분류체계 목록조회 여부(N:코드조회 , Y:전체목록조회)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "lclsSystm3Nm",
+     "desc": "분류체계 소분류명(lclsSystmListYn : Y 일때 표출)"
+    },
+    {
+     "name": "name",
+     "desc": "코드:1Depth,2Depth,3Depth 코드명(lclsSystmListYn : N 일때 표출)"
+    },
+    {
+     "name": "rnum",
+     "desc": "일련번호"
+    },
+    {
+     "name": "code",
+     "desc": "코드:1Depth,2Depth,3Depth 코드(lclsSystmListYn : N 일때 표출)"
+    },
+    {
+     "name": "lclsSystm1Cd",
+     "desc": "분류체계 대분류코드(lclsSystmListYn : Y 일때 표출)"
+    },
+    {
+     "name": "lclsSystm1Nm",
+     "desc": "분류체계 대분류명(lclsSystmListYn : Y 일때 표출)"
+    },
+    {
+     "name": "lclsSystm2Cd",
+     "desc": "분류체계 중분류코드(lclsSystmListYn : Y 일때 표출)"
+    },
+    {
+     "name": "lclsSystm2Nm",
+     "desc": "분류체계 중분류명(lclsSystmListYn : Y 일때 표출)"
+    },
+    {
+     "name": "lclsSystm3Cd",
+     "desc": "분류체계 소분류코드(lclsSystmListYn : Y 일때 표출)"
+    }
+   ]
+  },
+  {
+   "id": "barrierFreeList2",
+   "name": "무장애 정보 목록 조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "현재 페이지 번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "IOS (아이폰), AND (안드로이드), WIN (윈도우폰), ETC"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명=어플명"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "공공데이터포털에서 발급받은 인증키"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "REST 방식의 URL 호출 시 json값 추가(디폴트 응답 메시지 형식은 XML)"
+    },
+    {
+     "name": "arrange",
+     "required": false,
+     "desc": "정렬 구분 (A=제목순, C=수정일순, D=생성일순)"
+    },
+    {
+     "name": "contentTypeId",
+     "required": false,
+     "desc": "관광타입 ID (12:관광지, 14:문화시설, 15:축제공연행사, 25:여행코스, 28:레포츠, 32:숙박, 38:쇼핑, 39:음식점)"
+    },
+    {
+     "name": "modifiedtime",
+     "required": false,
+     "desc": "콘텐츠 수정일(형식:YYYYMMDD)"
+    },
+    {
+     "name": "lDongRegnCd",
+     "required": false,
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "required": false,
+     "desc": "법정동 시군구코드(lDongRegnCd 필수)"
+    },
+    {
+     "name": "lclsSystm1",
+     "required": false,
+     "desc": "분류체계 1Depth 코드"
+    },
+    {
+     "name": "lclsSystm2",
+     "required": false,
+     "desc": "분류체계 2Depth 코드(lclsSystm1 필수)"
+    },
+    {
+     "name": "lclsSystm3",
+     "required": false,
+     "desc": "분류체계 3Depth 코드(lclsSystm1 , lclsSystm2 필수)"
+    },
+    {
+     "name": "isAccessibleTourism",
+     "required": false,
+     "desc": "열린관광지 선정 여부 (1=선정 (열린관광지 지정 완료), 0=미선정 (일반 관광지 / 미지정))"
+    }
+   ],
+   "fields": [
+    {
+     "name": "addr1",
+     "desc": "주소"
+    },
+    {
+     "name": "addr2",
+     "desc": "상세주소"
+    },
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "contenttypeid",
+     "desc": "관광타입 ID"
+    },
+    {
+     "name": "createdtime",
+     "desc": "콘텐츠 최초 등록일"
+    },
+    {
+     "name": "firstimage",
+     "desc": "대표이미지(원본)"
+    },
+    {
+     "name": "firstimage2",
+     "desc": "대표이미지(썸네일)"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지), Type6:제1유형+AI, Type8:제3유형+AI)"
+    },
+    {
+     "name": "mapx",
+     "desc": "GPS X좌표(WGS84 경도좌표)"
+    },
+    {
+     "name": "mapy",
+     "desc": "GPS Y좌표(WGS84 위도좌표)"
+    },
+    {
+     "name": "mlevel",
+     "desc": "Map Level"
+    },
+    {
+     "name": "modifiedtime",
+     "desc": "콘텐츠 수정일"
+    },
+    {
+     "name": "infocenter",
+     "desc": "문의 및 안내"
+    },
+    {
+     "name": "title",
+     "desc": "콘텐츠명(제목)"
+    },
+    {
+     "name": "zipcode",
+     "desc": "우편번호"
+    },
+    {
+     "name": "lDongRegnCd",
+     "desc": "법정동 시도코드"
+    },
+    {
+     "name": "lDongSignguCd",
+     "desc": "법정동 시군구코드"
+    },
+    {
+     "name": "lclsSystm1",
+     "desc": "분류체계 1Depth 코드"
+    },
+    {
+     "name": "lclsSystm2",
+     "desc": "분류체계 2Depth 코드"
+    },
+    {
+     "name": "lclsSystm3",
+     "desc": "분류체계 3Depth 코드"
+    },
+    {
+     "name": "isAccessibleTourism",
+     "desc": "열린관광지 선정 여부 (1=선정 (열린관광지 지정 완료), 0=미선정 (일반 관광지 / 미지정))"
+    }
+   ]
+  },
+  {
+   "id": "barrierFreeDetail2",
+   "name": "무장애 정보 상세 조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "현재 페이지 번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "IOS (아이폰), AND (안드로이드), WIN (윈도우폰), ETC"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명=어플명"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "공공데이터포털에서 발급받은 인증키"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "REST 방식의 URL 호출 시 json값 추가(디폴트 응답 메시지 형식은 XML)"
+    },
+    {
+     "name": "contentId",
+     "required": true,
+     "desc": "콘텐츠ID"
+    }
+   ],
+   "fields": [
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "isAccessibleTourism",
+     "desc": "열린관광지 선정 여부 (1=선정 (열린관광지 지정 완료), 0=미선정 (일반 관광지 / 미지정))"
+    },
+    {
+     "name": "parking",
+     "desc": "장애인 주차구역 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "parkingLocation",
+     "desc": "주차 위치"
+    },
+    {
+     "name": "parkingCount",
+     "desc": "주차 개수"
+    },
+    {
+     "name": "publicTransport",
+     "desc": "대중교통 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "publicTransportRoute",
+     "desc": "대중교통 경로"
+    },
+    {
+     "name": "route",
+     "desc": "접근로 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "routeAccessRoute",
+     "desc": "접근 경로"
+    },
+    {
+     "name": "routeSlope",
+     "desc": "접근로 경사로 기울기"
+    },
+    {
+     "name": "wheelchair",
+     "desc": "휠체어 대여 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "wheelchairLocation",
+     "desc": "휠체어 대여 위치"
+    },
+    {
+     "name": "wheelchairType",
+     "desc": "휠체어 유형"
+    },
+    {
+     "name": "wheelchairCount",
+     "desc": "휠체어 대수"
+    },
+    {
+     "name": "exit",
+     "desc": "출입통로 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "exitType",
+     "desc": "출입구 유형"
+    },
+    {
+     "name": "exitThreshold",
+     "desc": "출입구 단차"
+    },
+    {
+     "name": "exitDoorWidth",
+     "desc": "출입문 유효폭"
+    },
+    {
+     "name": "exitSlope",
+     "desc": "출입구 경사로 기울기"
+    },
+    {
+     "name": "elevator",
+     "desc": "엘리베이터 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "restroom",
+     "desc": "장애인 화장실 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "restroomLocation",
+     "desc": "장애인 화장실 위치"
+    },
+    {
+     "name": "restroomActivitySpace",
+     "desc": "대변기 활동 공간"
+    },
+    {
+     "name": "restroomDoorWidth",
+     "desc": "화장실 출입문 유효폭"
+    },
+    {
+     "name": "restroomThreshold",
+     "desc": "화장실 단차"
+    },
+    {
+     "name": "restroomGrabBar",
+     "desc": "대변기 손잡이"
+    },
+    {
+     "name": "restroomSinkClearance",
+     "desc": "세면대 하단 여유"
+    },
+    {
+     "name": "restroomEmergencyBell",
+     "desc": "비상벨 위치"
+    },
+    {
+     "name": "auditorium",
+     "desc": "장애인 관람석 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "room",
+     "desc": "장애인 객실 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "roomTableClearance",
+     "desc": "테이블 하단 여유"
+    },
+    {
+     "name": "roomBedHeight",
+     "desc": "객실 침대 높이"
+    },
+    {
+     "name": "innerMovement",
+     "desc": "내부 이동 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "innerMovementPassageWidth",
+     "desc": "복도(통로) 유효폭"
+    },
+    {
+     "name": "innerMovementTurningRadius",
+     "desc": "휠체어 회전 반경"
+    },
+    {
+     "name": "handicapEtc",
+     "desc": "지체장애 기타 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "handicapEtcInfo",
+     "desc": "지체장애 기타 지원 정보"
+    },
+    {
+     "name": "audioGuide",
+     "desc": "오디오가이드 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "audioGuideType",
+     "desc": "오디오가이드 유형"
+    },
+    {
+     "name": "bigPrint",
+     "desc": "큰활자 홍보물 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "bigPrintReceiptLocation",
+     "desc": "큰활자 홍보물 수령 장소"
+    },
+    {
+     "name": "braillePromotion",
+     "desc": "점자 홍보물 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "braillePromotionReceiptLocation",
+     "desc": "점자 홍보물 수령 장소"
+    },
+    {
+     "name": "blindHandicapEtc",
+     "desc": "시각장애 기타 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "blindHandicapEtcInfo",
+     "desc": "시각장애 기타 지원 정보"
+    },
+    {
+     "name": "hearingHandicapEtc",
+     "desc": "청각장애 기타 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "hearingHandicapEtcInfo",
+     "desc": "청각장애 기타 지원 정보"
+    },
+    {
+     "name": "stroller",
+     "desc": "유모차 대여 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "strollerRentalLocation",
+     "desc": "유모차 대여 장소"
+    },
+    {
+     "name": "strollerCount",
+     "desc": "유모차 대수"
+    },
+    {
+     "name": "lactationRoom",
+     "desc": "수유실 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "babySpareChair",
+     "desc": "유아용 보조의자 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "infantsFamilyEtc",
+     "desc": "영유아가족 기타 유무 (1=있음, 0=없음)"
+    },
+    {
+     "name": "infantsFamilyEtcInfo",
+     "desc": "영유아가족 기타 내용"
+    }
+   ]
+  },
+  {
+   "id": "barrierFreeImage2",
+   "name": "무장애 이미지 조회",
+   "params": [
+    {
+     "name": "numOfRows",
+     "required": false,
+     "desc": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "required": false,
+     "desc": "현재 페이지 번호"
+    },
+    {
+     "name": "MobileOS",
+     "required": true,
+     "desc": "IOS (아이폰), AND (안드로이드), WIN (윈도우폰), ETC"
+    },
+    {
+     "name": "MobileApp",
+     "required": true,
+     "desc": "서비스명=어플명"
+    },
+    {
+     "name": "serviceKey",
+     "required": true,
+     "desc": "공공데이터포털에서 발급받은 인증키"
+    },
+    {
+     "name": "_type",
+     "required": false,
+     "desc": "REST 방식의 URL 호출 시 json값 추가(디폴트 응답 메시지 형식은 XML)"
+    },
+    {
+     "name": "contentId",
+     "required": true,
+     "desc": "콘텐츠ID"
+    }
+   ],
+   "fields": [
+    {
+     "name": "contentid",
+     "desc": "콘텐츠ID"
+    },
+    {
+     "name": "originimgurl",
+     "desc": "원본이미지"
+    },
+    {
+     "name": "imgname",
+     "desc": "이미지명"
+    },
+    {
+     "name": "smallimageurl",
+     "desc": "썸네일이미지"
+    },
+    {
+     "name": "cpyrhtDivCd",
+     "desc": "저작권 유형 (Type1:제1유형(출처표시-권장), Type3:제3유형(제1유형+변경금지), Type6:제1유형+AI, Type8:제3유형+AI)"
+    },
+    {
+     "name": "serialnum",
+     "desc": "이미지일련번호"
+    }
+   ]
+  }
+ ]
+}

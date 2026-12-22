@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import data from './data/programs.json'
-import { fetchTours, AREA_LABEL, TYPE_LABEL } from './lib/tour.js'
+import { AREA_LABEL, TYPE_LABEL } from './lib/tour.js'
+import { useApi } from './lib/useApi.js'
+import LoadError from './components/LoadError.jsx'
+import Board from './components/board/Board.jsx'
 import TourCard from './components/TourCard.jsx'
 import './index.css'
 
@@ -42,33 +44,54 @@ function Card({ p }) {
   )
 }
 
-export default function App() {
-  const [filter, setFilter] = useState('전체')
-  const [area, setArea] = useState('')
-  const [type, setType] = useState('')
-  const { programs, asOf } = data
-  const [tourState, setTourState] = useState({ status: 'loading', items: [] })
-  const [tryCount, setTryCount] = useState(0)
+function useHash() {
+  const [hash, setHash] = useState(window.location.hash)
   useEffect(() => {
-    let alive = true
-    fetchTours()
-      .then((items) => alive && setTourState({ status: 'ready', items }))
-      .catch(() => alive && setTourState({ status: 'error', items: [] }))
-    return () => { alive = false }
-  }, [tryCount])
-  const retryTours = () => { setTourState({ status: 'loading', items: [] }); setTryCount((n) => n + 1) }
-  const count = (f) => (f === '전체' ? programs.length : programs.filter((p) => p.status === f).length)
-  const shown = programs.filter((p) => filter === '전체' || p.status === filter)
-  const urgent = programs.find((p) => p.deadline)
-  const shownTours = tourState.items.filter((t) => (!area || t.areaId === area) && (!type || t.typeId === type))
-  const dday = urgent ? daysUntil(urgent.deadline, asOf) : null
+    const onChange = () => { setHash(window.location.hash); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return hash
+}
 
+export default function App() {
+  const hash = useHash()
+  const board = hash.match(/^#\/board(?:\/(\d+))?$/)
   return (
     <div className="page">
       <header className="top">
-        <div className="logo">kor_T <span>정부 지원 국내여행 정보 모음</span></div>
-        <div className="asof">{formatDate(asOf)} 기준 · 참고용 정리</div>
+        <a href="#/" className="logo">kor_T <span>정부 지원 국내여행 정보 모음</span></a>
+        <nav aria-label="주 메뉴" className="nav">
+          <a href="#/" aria-current={board ? undefined : 'page'}>지원 정보</a>
+          <a href="#/board" aria-current={board ? 'page' : undefined}>익명 게시판</a>
+        </nav>
       </header>
+      {board ? <Board postId={board[1]} /> : <Home />}
+    </div>
+  )
+}
+
+function Home() {
+  const [filter, setFilter] = useState('전체')
+  const [area, setArea] = useState('')
+  const [type, setType] = useState('')
+  const programState = useApi('/api/programs')
+  const tourState = useApi('/api/tours')
+
+  if (programState.status === 'loading') return <p className="empty" role="status">지원 사업을 불러오는 중입니다.</p>
+  if (programState.status === 'error') return <LoadError message={programState.message} onRetry={programState.retry} />
+
+  const { programs, asOf } = programState.data
+  const count = (f) => (f === '전체' ? programs.length : programs.filter((p) => p.status === f).length)
+  const shown = programs.filter((p) => filter === '전체' || p.status === filter)
+  const urgent = programs.find((p) => p.deadline)
+  const tours = tourState.data?.items ?? []
+  const shownTours = tours.filter((t) => (!area || t.areaId === area) && (!type || t.typeId === type))
+  const dday = urgent ? daysUntil(urgent.deadline, asOf) : null
+
+  return (
+    <>
+      <div className="asof">{formatDate(asOf)} 기준 · 참고용 정리</div>
 
       <section className="hero">
         <div className="hero__text">
@@ -131,14 +154,10 @@ export default function App() {
             </label>
           </div>
         </div>
-        <p className="sample-note">한국관광공사 TourAPI 연동 전 가상 데이터입니다.</p>
+        {tourState.data?.dataSource === 'mock' && <p className="sample-note">한국관광공사 TourAPI 연동 전 가상 데이터입니다.</p>}
+        {tourState.data?.dataSource === 'tourapi' && <p className="sample-note">자료: 한국관광공사 TourAPI</p>}
         {tourState.status === 'loading' && <p className="empty" role="status">장소를 불러오는 중입니다.</p>}
-        {tourState.status === 'error' && (
-          <div className="empty" role="alert">
-            장소 목록을 불러오지 못했습니다. 잠시 뒤에 다시 시도하세요.
-            <div><button type="button" className="cta" onClick={retryTours}>다시 불러오기</button></div>
-          </div>
-        )}
+        {tourState.status === 'error' && <LoadError message={tourState.message} onRetry={tourState.retry} />}
         {tourState.status === 'ready' && shownTours.length === 0 && <p className="empty">조건에 맞는 장소가 없습니다. 지역이나 유형을 바꿔 보세요.</p>}
         {tourState.status === 'ready' && shownTours.length > 0 && (
           <div className="grid">{shownTours.map((t) => <TourCard key={t.id} t={t} />)}</div>
@@ -147,8 +166,8 @@ export default function App() {
 
       <footer className="foot">
         <span>기준일 {formatDate(asOf)}</span>
-        <span>이용자 정보를 수집하지 않습니다.</span>
+        <span>게시판 이용 시 글과 추천 중복 확인용 IP 해시를 저장합니다.</span>
       </footer>
-    </div>
+    </>
   )
 }
